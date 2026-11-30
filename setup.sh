@@ -1,11 +1,17 @@
-apt-get install p7zip-full
+#!/usr/bin/env bash
+# Unzips the 2015-16 tracking and play-by-play data (about 90 GB unzipped)
+# and installs the tracking helper package from nba-projects.
+set -euo pipefail
 
-for file in trackingzipped/*.7z
-do
-	  7z e trackingzipped/"$file" -otrackingunzipped
+if ! command -v 7z >/dev/null; then
+  echo "7z not found. Install it first: 'brew install p7zip' (macOS) or 'apt-get install p7zip-full' (Linux)." >&2
+  exit 1
+fi
+
+mkdir -p trackingunzipped pbpunzipped
+for file in trackingzipped/*.7z; do
+  7z e -y "$file" -otrackingunzipped >/dev/null
 done
+7z e -y pbpzipped/pbp.7z -opbpunzipped >/dev/null
 
-7z e pbpzipped/pbp.7z -opbpunzipped
-
-git clone https://github.com/avyayv/player_tracking_help.git
-pip install -e player_tracking_help
+pip install "git+https://github.com/avyayv/nba-projects.git#subdirectory=tracking"
