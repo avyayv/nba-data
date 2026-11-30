@@ -12,7 +12,7 @@ converted from JSON to CSV and re-uploaded here, 7-zipped.
 
 | Path | What it is |
 |---|---|
-| `trackingzipped/` | One `.csv.7z` per game (631 games, e.g. `0021500001.csv.7z`): x/y positions of the ball and all ten players, 25 times a second |
+| `trackingzipped/` | One `.csv.7z` per game (632 games, e.g. `0021500001.csv.7z`): x/y positions of the ball and all ten players, 25 times a second |
 | `pbpzipped/pbp.7z` | Play-by-play JSON for the same games, from [py_ball](https://github.com/basketballrelativity/py_ball) |
 | `setup.sh` | Unzips both into `trackingunzipped/` and `pbpunzipped/` and installs the tracking helper package |
 | `DataPreprocessing.ipynb` | Matches each play-by-play shot to its moment in the tracking data and extracts features: shot distance, closest defender, defender distance, height difference |
@@ -22,7 +22,7 @@ converted from JSON to CSV and re-uploaded here, 7-zipped.
 ```sh
 git clone https://github.com/avyayv/nba-data.git
 cd nba-data
-./setup.sh                 # needs 7z; unzips ~90 GB
+bash setup.sh              # needs 7z; unzips ~90 GB
 jupyter notebook DataPreprocessing.ipynb
 ```
 
